@@ -1,0 +1,147 @@
+[
+ {
+  "name": "Official ORE material",
+  "items": [
+   {
+    "title": "GDC · 25 sample questions",
+    "url": "https://www.gdc-uk.org/DownloadHelper.aspx?docID=8d3d2f2b-5b6f-4ff9-83d1-5600cb75a99d",
+    "description": "Historical sample PDF. Paper A has 10 questions on pages 1–3. Paper B has 15 on pages 4–7, including restoration and IOTN matching sets. The answers are bold. Check current guidance on dated topics."
+   },
+   {
+    "title": "UCL · Exam specification and familiarisation",
+    "url": "https://orepart1.org.uk/guidance/",
+    "description": "See pages 31–33 of the specification for the syllabus. Try the familiarisation exercise to learn the controls. It is a software demonstration."
+   },
+   {
+    "title": "GDC · Exam rules",
+    "url": "https://www.gdc-uk.org/registration/overseas-registration-exam/ore-booking-dates",
+    "description": "The GDC treats sharing information on previous exam questions as a breach of the rules."
+   },
+   {
+    "title": "UCL · Part 1 malpractice policy",
+    "url": "https://orepart1.org.uk/policy/Suspected%20Malpractice%20Part%201.pdf",
+    "description": "Section 3.2.4 covers obtaining, keeping or sharing exam content without authorisation. Avoid purported leaks and recall packs."
+   },
+   {
+    "title": "GDC · Part 1 and learning outcomes",
+    "url": "https://www.gdc-uk.org/registration/overseas-registration-exam/ore-part-1",
+    "description": "Read the paper descriptions and follow the link to Preparing for Practice."
+   },
+   {
+    "title": "GDC · Feedback and study resources",
+    "url": "https://www.gdc-uk.org/registration/overseas-registration-exam/ore-results",
+    "description": "Preparing for Practice and Standards for the Dental Team form the basis for the study deck."
+   }
+  ]
+ },
+ {
+  "name": "Flashcard libraries",
+  "items": [
+   {
+    "title": "Anki · Importing decks",
+    "url": "https://docs.ankiweb.net/importing/intro.html",
+    "description": "Use File > Import or open the .apkg file. Imported cards have their own schedule in Anki."
+   },
+   {
+    "title": "ORE Part 1 · 25-card sample",
+    "url": "https://orepart1.com/",
+    "description": "An independent commercial provider advertises a free Anki sample. The full collection is paid."
+   },
+   {
+    "title": "Brainscape · GDC principles",
+    "url": "https://www.brainscape.com/packs/fdsc-oral-health-science-term-1-23271030",
+    "description": "Find GDC Principles and Standards in this student collection. Access limits may apply. Check answers against the GDC."
+   }
+  ]
+ },
+ {
+  "name": "Free independent ORE practice",
+  "items": [
+   {
+    "title": "ORE Practice · Printable mini mock",
+    "url": "https://orepractice.co.uk/downloads/ore-part-1-practice-paper.pdf",
+    "description": "20 questions in 18 minutes, split evenly between papers. Work through pages 3–9, then check the key on page 10 and explanations on pages 12–22."
+   },
+   {
+    "title": "Dentoscore · 150 open questions",
+    "url": "https://dentoscore.co.uk/free-questions/",
+    "description": "Five explained examples across each of 30 topics. No account required for this selection."
+   },
+   {
+    "title": "Dentoscore · 54-second challenge",
+    "url": "https://dentoscore.co.uk/free-questions/54-second-challenge",
+    "description": "20 timed questions drawn from the open bank above."
+   },
+   {
+    "title": "ORE Coach · Extended matching",
+    "url": "https://orecoach.co.uk/questions/emq/",
+    "description": "19 items covering cranial nerves, medication classes, investigations and radiography."
+   },
+   {
+    "title": "ORE Coach · Practice by topic",
+    "url": "https://orecoach.co.uk/questions/",
+    "description": "Browse sample questions and explanations by paper. Larger bank figures are the provider's claims."
+   },
+   {
+    "title": "ORE Coach · Full mock",
+    "url": "https://orecoach.co.uk/exam/free-mock-exam",
+    "description": "The provider offers a 200-question, three-hour mock. Requires a browser with JavaScript."
+   }
+  ]
+ },
+ {
+  "name": "WhatsApp and Telegram",
+  "items": [
+   {
+    "title": "WhatsApp · Enamel Academy",
+    "url": "https://chat.whatsapp.com/HAKOBiH4yNXHyO4LUdTqek",
+    "description": "ORE and LDS Part 1 discussion. Commercial provider. Preview title checked, membership and availability unconfirmed."
+   },
+   {
+    "title": "WhatsApp · MCQ Doubts and Discussions",
+    "url": "https://chat.whatsapp.com/Dv3dGQmeE2gLahK2lkAplb?mode=hqrt1",
+    "description": "UK Dental Exams lists this for an earlier intake. The invite preview works, but eligibility and current activity are unconfirmed. Avoid sending booking documents to strangers."
+   },
+   {
+    "title": "UK Dental Exams · Study plan",
+    "url": "https://ukdentalexams.com/resources/intensive-study-plan/",
+    "description": "Public study schedule and the provider’s group information. The advertised exam dates have passed."
+   },
+   {
+    "title": "Telegram · UK Dental Exams and Careers",
+    "url": "https://t.me/ukdentalexams",
+    "description": "Discussion group covering ORE, LDS and other dental qualifications. The preview is public. Messages require joining."
+   },
+   {
+    "title": "Telegram · TeethTalk archive",
+    "url": "https://t.me/s/teethtalk?before=2379",
+    "description": "Public MCQ polls and revision discussions. Older posts are mixed with promotions. Verify clinical answers against current UK guidance."
+   }
+  ]
+ },
+ {
+  "name": "Related dentistry exams and textbooks",
+  "items": [
+   {
+    "title": "RCS England · LDS Part 1",
+    "url": "https://www.rcseng.ac.uk/-/media/Files/RCS/Education-and-exams/Exams/lds-docs/Sample-questions/LDS-Part-1-Sample-Questions.pdf",
+    "description": "10 clinical questions with reasons for accepting or rejecting each option. This is a separate licensing exam."
+   },
+   {
+    "title": "RCS England · MFDS",
+    "url": "https://www.rcseng.ac.uk/-/media/Files/RCS/Education-and-exams/Exams/MFDS/MFDS-Sample-Questions.pdf",
+    "description": "25 postgraduate practice questions with an answer key. Use these to stretch your knowledge."
+   },
+   {
+    "title": "Dental Examinations Executive · MFDS",
+    "url": "https://dsfe.org.uk/mfds/",
+    "description": "Look for the five postgraduate Part 1 sample questions with justifications."
+   },
+   {
+    "title": "Wiley · Single Best Answer Questions for Dentistry",
+    "url": "https://catalogimages.wiley.com/images/db/pdf/9781119702351.excerpt.pdf",
+    "description": "Restorative dentistry chapter. Attempt the even pages from 2 to 14 and read the explanations on the facing pages."
+   }
+  ]
+ }
+]
