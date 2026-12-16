@@ -1,6 +1,6 @@
 # ORE Part 1
 
-Independent revision for the UK dental Overseas Registration Exam. [Study online](https://mohammadqtaishat.github.io/ore-part-1/).
+Independent revision for the UK dental Overseas Registration Exam. [Study online](https://mohammad.qtaishat.com/orepart1/).
 
 - 1,049 Paper A questions and 915 Paper B questions with explanations for every choice
 - 1,063 recall cards covering GDC outcomes, professional standards and applied subjects
