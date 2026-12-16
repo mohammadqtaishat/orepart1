@@ -1,5 +1,35 @@
 [
  {
+  "name": "Reading lists and handbooks",
+  "items": [
+   {
+    "title": "Pink Book · Clinical Dentistry",
+    "url": "https://academic.oup.com/book/31755",
+    "description": "Seventh edition. Use the chapter filter to match practice to the topics in your copy. Each new answer links to its supporting source."
+   },
+   {
+    "title": "Blue Book · Applied Dental Sciences",
+    "url": "https://campusstore.miamioh.edu/oxford-handbook-applied-dental-sciences/bk/9780198510963",
+    "description": "Filters use the original Blue Book section titles. The labels indicate topic alignment. They do not certify page-by-page coverage."
+   },
+   {
+    "title": "Oxford · Integrated Dental Biosciences",
+    "url": "https://india.oup.com/product/oxford-handbook-of-integrated-dental-biosciences-9780198759782",
+    "description": "Oxford reorganised the second edition of the Blue Book by organ system. Look up the related topic if the section title differs in your copy."
+   },
+   {
+    "title": "GDC · Suggested reading",
+    "url": "https://www.gdc-uk.org/docs/default-source/registration/overseas-registration-exam-faqs/ore-reading-list.pdf?sfvrsn=690b510a_2",
+    "description": "Use this bibliography for revision planning. Some editions and clinical recommendations have since changed."
+   },
+   {
+    "title": "UK Dental Exams · ORE and LDS reading list",
+    "url": "https://ukdentalexams.com/uk-dental-licensing-exams/ore-lds-exam-guidance/list-of-study-materials-for-ore-lds/",
+    "description": "Independent recommendations for textbooks and current UK guidance."
+   }
+  ]
+ },
+ {
   "name": "Official ORE material",
   "items": [
    {

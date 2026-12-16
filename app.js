@@ -38,8 +38,8 @@ function clock(t){return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(x=>St
 const hero=(eyebrow,title,items)=>'<section class="hero"><img src="anatomy.svg" alt=""><div class="kicker">'+eyebrow+'</div><h1>'+title+'</h1><div class="metrics">'+items.map(x=>'<span>'+x+'</span>').join('')+'</div></section>';
 const bar=(current,total)=>'<div class="bar"><div style="width:'+current*100/total+'%"></div></div>';
 const stat=(name,count,style)=>'<div class="stat spread"><span><i class="'+style+'"></i>'+name+'</span><b>'+n(count)+'</b></div>';
-const settings={practice:{group:'Both',topic:'All topics',format:'All formats',status:'All questions',mode:'Study',size:'20',search:'',added:false},
- cards:{group:'All cards',topic:'All topics',status:'New and due',size:'20',search:''}};
+const settings={practice:{group:'Both',topic:'All topics',book:'All sources',chapter:'All chapters',format:'All formats',status:'All questions',mode:'Study',size:'20',search:'',added:false},
+ cards:{group:'All cards',topic:'All topics',book:'All sources',chapter:'All chapters',status:'New and due',size:'20',search:''}};
 function select(id,name,values){
  const pick=settings[view][id];
  return '<label>'+name+'<select data-field="'+id+'">'+values.map(s=>'<option '+(pick===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
@@ -52,17 +52,22 @@ function size(){
  const count=settings[view].size;
  return count==='All'?list.length:Math.min(list.length,Number(count))
 }
+function bookMatch(d,i,c){
+ return c.book==='All sources'||c.book==='Latest additions'&&!!d.book||c.book==='Earlier additions'&&i>=1271&&i<2231||c.book===d.book+' Book'
+}
+function readingLabel(item){return item.reading?'<p class="note reading">Revision topic · '+esc(item.reading)+'</p>':''}
 function filter(){
  const c=settings[view],flash=view==='cards',find=c.search.toLowerCase().trim(),now=Date.now();
  list=bank(flash,c.group).filter(i=>{
   const item=flash?F[i]:Q[i];
+  if(!bookMatch(item,i,c)||c.chapter!=='All chapters'&&item.reading!==c.chapter)return false;
   if(c.topic!=='All topics'&&c.topic!==item.topic)return false;
   if(flash){
    const d=S.due[i]||0;
    if(!({'New and due':d<=now,'All cards':true,New:!d,Due:d&&d<=now,Bookmarked:S.fav[i]}[c.status]))return false;
    return (item.front+' '+item.back+' '+item.topic+' '+item.code).toLowerCase().includes(find)
   }
-  if(c.added&&i<1271||c.format!=='All formats'&&kind(item)!==c.format)return false;
+  if(c.added&&i<2231||c.format!=='All formats'&&kind(item)!==c.format)return false;
   if(!({'All questions':true,Unanswered:!S.result[i],Mistakes:S.result[i]<0,Bookmarked:S.star[i],Correct:S.result[i]===1}[c.status]))return false;
   return (item.stem+' '+item.topic+' '+item.options.join(' ')).toLowerCase().includes(find)
  });
@@ -80,17 +85,26 @@ function home(flash){
  const intro=flash?hero('Active recall','Anki study cards',[n(F.length)+' cards','128 outcomes','9 principles']):hero('UK dentistry · ORE Part 1','Question bank',[n(bank(false,'Both').length)+' UK questions',n(F.length)+' study cards']);
  let html=intro;
  if(!flash&&r&&!r.done)html+='<div class="spread resume"><div><strong>Continue '+(r.timed?'timed exam':'studying')+'</strong><div class="sub">'+r.choice.filter(x=>x>=0).length+' of '+r.ids.length+' answered'+(r.timed?' · Timer running':'')+'</div></div>'+button('Resume','quiz','primary')+'</div>';
- const topics=[...new Set(members.map(i=>(flash?F:Q)[i].topic))].sort();
+ const data=flash?F:Q;
+ const editions=['All sources'];
+ const added=members.filter(i=>data[i].book);
+ if(added.length)editions.push('Latest additions',...['Pink Book','Blue Book'].filter(b=>added.some(i=>b===data[i].book+' Book')));
+ if(!flash&&members.some(i=>i>=1271&&i<2231))editions.push('Earlier additions');
+ const pool=members.filter(i=>bookMatch(data[i],i,c));
+ const chapters=[...new Set(pool.map(i=>data[i].reading).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ const topics=[...new Set(pool.filter(i=>c.chapter==='All chapters'||data[i].reading===c.chapter).map(i=>data[i].topic))].sort();
  const seen=members.filter(i=>flash?S.due[i]:S.result[i]).length;
  const right=members.filter(i=>S.result[i]===1).length,due=members.filter(i=>S.due[i]&&S.due[i]<=now).length;
  const pc=Math.round(100*seen/(members.length||1));
  html+='<div class="layout"><section class="box"><h2>'+(flash?'Choose a deck':'Build a session')+'</h2><div class="strip">'+groups.map(g=>button((g==='Both'?'Both papers':g)+'<small>'+n(bank(flash,g).length)+'</small>','group',c.group===g?'chosen':'',g)).join('')+'</div><p class="note '+(extra?'warn':'')+'">'+info[c.group]+'</p>';
+ if(editions.length>1)html+='<div class="bookgrid">'+select('book','Reading list',editions)+(chapters.length?select('chapter','Handbook chapter',['All chapters',...chapters]):'')+'</div>';
+ if(c.chapter!=='All chapters')html+='<p class="note reading">'+esc(c.chapter)+'</p>';
  html+='<div class="grid">'+select('topic','Topic',['All topics',...topics])+
  select('status','Review',flash?['New and due','All cards','New','Due','Bookmarked']:['All questions','Unanswered','Mistakes','Bookmarked','Correct'])+
  (flash?'':select('mode','Mode',['Study','Timed exam'])+select('format','Format',['All formats','SBA','EMQ']))+
  select('size',flash?'Cards':'Questions',['10','20','50','100',...(flash?[]:['200']),'All'])+
  '<label class="search">Search<input type="search" data-field="search" placeholder="'+(flash?'Keyword or GDC code':'Keyword')+'" value="'+esc(c.search)+'"></label></div>';
- if(!flash&&!extra)html+='<label class="check"><input data-field="added" type="checkbox" '+(c.added?'checked':'')+'>Only newly added questions ('+n(members.filter(i=>i>=1271).length)+')</label>';
+ if(!flash&&!extra&&c.book==='All sources'&&c.chapter==='All chapters')html+='<label class="check"><input data-field="added" type="checkbox" '+(c.added?'checked':'')+'>Only newly added questions ('+n(members.filter(i=>i>=2231).length)+')</label>';
  html+='<div class="actions spread"><strong id="matches" class="good" aria-live="polite"></strong><button id="start" class="primary begin" data-do="start"></button></div><p class="note" id="hint"></p></section>';
  html+='<aside class="stack"><section class="box"><h2>Your progress</h2><div class="ringrow"><div class="ring" style="--pc:'+pc+'"><strong>'+pc+'%</strong></div><div><b>'+n(seen)+' / '+n(members.length)+'</b><p class="sub">'+(flash?'Cards studied':'Questions tried')+'</p></div></div>';
  html+=(flash?stat('New',members.length-seen,'')+stat('Due now',due,'bad'):stat('Correct',right,'')+stat('To revisit',seen-right,'bad'))+stat('Bookmarked',members.filter(i=>flash?S.fav[i]:S.star[i]).length,'gold');
@@ -102,8 +116,8 @@ function home(flash){
  page(view,html);filter()
 }
 function downloads(){
- return '<section class="box"><h2>Download for Anki</h2><p class="note" style="margin-bottom:14px">Open either .apkg file in Anki. Your Anki review schedule stays separate.</p>'+
- [['study','Study cards',F.length],['practice','UK questions',bank(false,'Both').length]].map(([f,name,count])=>'<div class="download"><div><b>'+name+'</b><p>'+n(count)+' cards</p></div><a class="btn secondary" download="ORE - '+name+'.apkg" href="'+f+'.apkg" aria-label="Download '+name+'">Download</a></div>').join('')+'</section>'
+ return '<section class="box"><h2>Download for Anki</h2><p class="note" style="margin-bottom:14px">If you already have the earlier decks, use Latest additions. Otherwise, download Study cards and UK questions. Your Anki schedule stays separate.</p>'+
+ [['study','Study cards',F.length],['practice','UK questions',bank(false,'Both').length],['latest','Latest additions',Q.length-2231+F.length-1063]].map(([f,name,count])=>'<div class="download"><div><b>'+name+'</b><p>'+n(count)+' cards</p></div><a class="btn secondary" download="ORE - '+name+'.apkg" href="'+f+'.apkg?v=3" aria-label="Download '+name+'">Download</a></div>').join('')+'</section>'
 }
 function begin(ids,timed){
  S.run={ids,choice:ids.map(()=>-1),pos:0,timed,done:false,until:Date.now()+54000*ids.length};
@@ -160,7 +174,7 @@ function quiz(keep=false){
   if(picked!==q.correct&&picked>=0&&picked<q.options.length)h+=reason(picked,'Your choice','wrong');
   h+=reason(q.correct,picked===q.correct?'Correct':picked<0?'Skipped · answer':picked===q.options.length?'Revealed':'Correct answer','right')+'<details><summary>Why the other options don’t fit</summary>';
   q.options.forEach((v,k)=>{if(k!==q.correct&&k!==picked)h+='<div class="detail"><b>'+key(k)+'. '+esc(v)+'</b><p>'+esc(q.wrong[k])+'</p></div>'});
-  h+='</details><div class="source">'+link(q.ref,q.label)+'</div>'+(q.paper==='X'?'<p class="note warn">Supplementary non-UK material. Check the source key before relying on it.</p>':'')+'</div>'
+  h+='</details><div class="source">'+link(q.ref,q.label)+'</div>'+readingLabel(q)+(q.paper==='X'?'<p class="note warn">Supplementary non-UK material. Check the source key before relying on it.</p>':'')+'</div>'
  }
  h+='<div class="spread actions">'+button('Back','move','',-1,r.pos===0)+(!show&&!r.timed?button('Show answer','answer','',q.options.length):!show&&picked>=0?button('Clear','answer','',-1):'')+button(last?r.done?'Results':'Finish':'Next',last?'finish':'move','primary',1)+'</div></article></div>';
  page('practice',h,keep)

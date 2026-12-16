@@ -110,3 +110,9 @@ summary{font-weight:600;color:var(--green);cursor:pointer;padding:14px 0}
 }
 @media(max-width:410px){.hero img{height:93px;top:5px;right:-9px}.box>.grid{gap:9px 10px}.grid label{gap:4px}}
 @media(max-width:355px){.hero img{display:none} .hero h1{max-width:none}}
+
+.bookgrid{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.65fr);gap:16px;margin:14px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+.bookgrid+.grid{margin-top:14px}
+.reading{color:#0a655d;overflow-wrap:anywhere}
+@media(max-width:680px){.bookgrid{grid-template-columns:1fr;gap:9px;padding:12px 0}.bookgrid label{gap:5px}.bookgrid select{font-size:16px;padding-right:26px;padding-left:8px;background-position:right 6px center}}
+@media(max-width:365px){.bookgrid{grid-template-columns:1fr}}
